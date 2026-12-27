@@ -16,15 +16,17 @@ Two parts: numbers from the tool, and a hiring profile you write with the user.
 
 ## Part 1: ramp numbers
 
-1. Ask for the full annual quota, the expected ramp in months, the win rate and the average deal size. If the user has a CRM export, take win rate and average deal from `pipeline-math` (team column) rather than guessing.
+1. Ask for the full annual quota, the expected ramp in months, the win rate, the average deal size and the sales cycle in days. If the user has a CRM export, take win rate and average deal from `pipeline-math` (team column) rather than guessing.
 2. Run:
 
    ```
-   python3 scripts/rs.py ramp --quota 6000000 --ramp-months 3 --win-rate 0.2 --avg-deal 500000 --start 2027-02
+   python3 scripts/rs.py ramp --quota 6000000 --ramp-months 3 --win-rate 0.2 --avg-deal 500000 --cycle-days 50 --start 2027-02
    ```
 
+   `--cycle-days` is the typical time from new deal to close. Take it from `pipeline-math` (median cycle). With it, the plan shows the month each month's pipeline has to be in place, and how much is needed before day one.
+
    `--curve 20,40,70` sets custom ramp percentages. `--ote 1500000` adds the quota-to-OTE ratio.
-3. Point at the "Pipeline needed" column for month one. If nobody can hand the new hire that much pipeline, the plan fails before day one. Say who will build it.
+3. Point at "Pipeline needed before day one". If nobody can hand the new hire that much pipeline, the plan fails before day one. Say who will build it.
 
 ## Part 2: hiring profile
 

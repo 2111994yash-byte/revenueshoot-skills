@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from rstools import founder_score as fs
+from rstools import independence_score as fs
 from tests.conftest import AS_OF, FOUNDER, ROOT
 
 
@@ -43,12 +43,29 @@ def test_gaps_are_lowest_answers_in_stable_order():
 
 def test_sample_answers_with_crm_evidence(deals):
     a = json.loads((ROOT / "data/sample/founder-answers.json").read_text())
-    ev = fs.crm_evidence(deals, [FOUNDER], AS_OF)
+    ev = fs.crm_evidence(deals, [FOUNDER], AS_OF, has_source=True)
     r = fs.score(a, ev)
     assert r["score"] == 37 and r["band"] == "Founder-run"
     assert 0 < ev["founder_share_won_value"] < 1
     text = fs.render(r)
-    assert "Founder dependency score: 37/100" in text and "What the CRM shows" in text
+    assert "Sales independence score: 37/100" in text and "What the CRM shows" in text
+    assert "100 means the team sells without the founder" in text
+
+
+def test_no_founder_shows_na_not_zero(deals):
+    ev = fs.crm_evidence(deals, [], AS_OF, has_source=True)
+    assert ev["founder_share_won_value"] is None and ev["founder_share_open_value"] is None
+    assert 0 < ev["founder_sourced_share_open_value"] < 1
+    text = fs.render(fs.score(answers(1), ev))
+    assert "0%" not in text.split("What the CRM shows")[1].split("\n")[2]
+    assert "n/a (no founder matched)" in text
+
+
+def test_founder_network_warning():
+    ev = {"window_days": 180, "won_deals": 1, "founder_share_won_value": 0.1, "open_deals": 1,
+          "founder_share_open_value": 0.1, "founder_sourced_share_open_value": 0.7}
+    r = fs.score(answers(2), ev)
+    assert any("founder's network" in w for w in r["warnings"])
 
 
 def test_warning_when_answers_contradict_data():

@@ -18,15 +18,33 @@ def test_cli_commands_run(capsys):
     assert main(["weekly-review", *base, "--json"]) == 0
     assert main(["ramp", "--quota", "1200000"]) == 0
     assert main(["models"]) == 0
-    assert main(["founder-score", "--answers", str(ROOT / "data/sample/founder-answers.json")]) == 0
+    assert main(["independence-score", "--answers", str(ROOT / "data/sample/founder-answers.json")]) == 0
+    assert main(["founder-score", "--answers", str(ROOT / "data/sample/founder-answers.json")]) == 0  # old name
     out = capsys.readouterr().out
-    assert "Hygiene score" in out and "Founder dependency score" in out
+    assert "Hygiene score" in out and out.count("Sales independence score") == 2
 
 
 def test_cli_reports_errors(capsys, tmp_path):
     assert main(["crm-audit", str(tmp_path / "missing.csv")]) == 1
     assert "error:" in capsys.readouterr().err
-    assert main(["founder-score"]) == 2
+    assert main(["independence-score"]) == 2
+
+
+def test_explain_redacts_emails_before_sending(tmp_path, monkeypatch, capsys):
+    from rstools import router
+    rep = tmp_path / "r.json"
+    rep.write_text('{"email": "buyer1@acme.example", "deal": "Acme"}')
+    sent = {}
+
+    def fake_complete(prompt, mode, cap):
+        sent["prompt"] = prompt
+        return {"text": "ok", "model": "m", "estimated_cost_usd": 0.0}
+
+    monkeypatch.setattr(router, "complete", fake_complete)
+    assert main(["explain", str(rep)]) == 0
+    assert "buyer1@acme.example" not in sent["prompt"] and "[email]" in sent["prompt"]
+    assert "Acme" in sent["prompt"]
+    assert "email addresses removed" in capsys.readouterr().err
 
 
 def test_explain_dry_run(tmp_path, capsys):
@@ -36,10 +54,12 @@ def test_explain_dry_run(tmp_path, capsys):
     assert "openrouter/free" in capsys.readouterr().out
 
 
-def test_catalog_in_sync():
+def test_catalog_and_readme_examples_in_sync():
     assert catalog.sync(ROOT, check=True) == []
+    readme = (ROOT / "README.md").read_text()
+    assert "Sales independence score: 37/100" in readme and "₹" in readme
     data = json.loads((ROOT / "catalog.json").read_text())
-    assert [s["name"] for s in data["skills"]][0] == "founder-dependency-score"
+    assert [s["name"] for s in data["skills"]][0] == "sales-independence-score"
     assert all(s["tested"] for s in data["skills"])
 
 

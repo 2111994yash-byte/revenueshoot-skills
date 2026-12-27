@@ -9,7 +9,7 @@ def test_linear_ramp():
     t = [round(m["target"]) for m in p["months"]]
     assert t[:4] == [25_000, 50_000, 75_000, 100_000]
     assert p["months"][0]["pipeline_needed"] == 100_000
-    assert p["months"][0]["deals_needed"] == 0.5
+    assert p["months"][0]["deals_won_by_month_end"] == 1  # 25k of a 50k deal still needs one whole deal
     assert [m["month"] for m in p["months"][:3]] == ["2027-11", "2027-12", "2028-01"]
     assert p["period_vs_full_quota"] == pytest.approx(10.5 / 12)
 

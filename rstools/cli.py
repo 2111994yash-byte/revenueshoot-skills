@@ -7,8 +7,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from . import __version__, catalog, crm_audit, founder_score, pipeline_math, ramp, router, weekly_review
-from .csvio import load_deals, parse_mapping
+from . import __version__, catalog, crm_audit, independence_score, pipeline_math, ramp, router, weekly_review
+from .csvio import load_deals, parse_mapping, resolve_founders
 from .fmt import table
 
 
@@ -16,27 +16,37 @@ def _as_of(s: str | None) -> date:
     return date.fromisoformat(s) if s else date.today()
 
 
-def _csv_args(p: argparse.ArgumentParser, needs_csv: bool = True) -> None:
-    if needs_csv:
-        p.add_argument("csv", help="deal export from your CRM (CSV)")
-    p.add_argument("--founder", action="append", default=[], metavar="NAME",
-                   help="owner name used by the founder in the CRM (repeat for co-founders)")
-    p.add_argument("--map", action="append", default=[], metavar="FIELD=COLUMN",
-                   help="point a field at a column, e.g. --map owner='Deal Owner'")
-    p.add_argument("--as-of", help="report date, YYYY-MM-DD (default: today)")
-    p.add_argument("--monthfirst", action="store_true", help="read 03/04/2026 as 4 March (US style)")
-    _out_args(p)
-
-
 def _out_args(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--currency", default="", help="symbol to print before amounts, e.g. '$' or 'INR '")
+    p.add_argument("--currency", default="", help="symbol to print before amounts, e.g. '₹' or '$'")
     p.add_argument("--indian", action="store_true", help="group digits as lakh and crore (12,34,567)")
     p.add_argument("--json", action="store_true", help="print JSON instead of Markdown")
 
 
-def _load(args):
-    deals, _ = load_deals(args.csv, parse_mapping(args.map), dayfirst=not args.monthfirst)
-    return deals
+def _crm_args(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--founder", action="append", default=[], metavar="NAME",
+                   help="owner name the founder uses in the CRM (repeat for co-founders)")
+    p.add_argument("--founder-source", action="append", default=[], metavar="TEXT",
+                   help="source values that mean the founder's network (default: any source containing 'founder')")
+    p.add_argument("--map", action="append", default=[], metavar="FIELD=COLUMN",
+                   help="point a field at a column, e.g. --map owner='Deal Owner'")
+    p.add_argument("--as-of", help="report date, YYYY-MM-DD (default: today)")
+    p.add_argument("--monthfirst", action="store_true", help="read 03/04/2026 as 4 March (US style)")
+    p.add_argument("--encoding", help="file encoding if not UTF-8 or Windows-1252, e.g. latin-1")
+
+
+def _csv_args(p: argparse.ArgumentParser) -> None:
+    p.add_argument("csv", help="deal export from your CRM (CSV)")
+    _crm_args(p)
+    _out_args(p)
+
+
+def _load(args, path: str | None = None):
+    """Load the export, match founder names, and collect notes for the report."""
+    exp = load_deals(path or args.csv, parse_mapping(args.map), dayfirst=not args.monthfirst,
+                     encoding=args.encoding)
+    founders, founder_notes = resolve_founders(exp.deals, args.founder)
+    notes = exp.warnings + founder_notes
+    return exp, founders, notes
 
 
 def _emit(args, result: dict, render) -> None:
@@ -46,35 +56,41 @@ def _emit(args, result: dict, render) -> None:
         print(render(result, args.currency, args.indian), end="")
 
 
-def cmd_founder_score(args) -> int:
+def cmd_score(args) -> int:
     if args.template:
-        print(founder_score.template())
+        print(independence_score.template())
         return 0
     if args.answers:
         answers = json.loads(Path(args.answers).read_text(encoding="utf-8"))
     elif args.interactive:
-        answers = founder_score.ask_interactive()
+        answers = independence_score.ask_interactive()
     else:
         print("Give --answers answers.json, --interactive, or --template to start.", file=sys.stderr)
         return 2
-    evidence = None
+    evidence, notes = None, []
     if args.csv:
-        evidence = founder_score.crm_evidence(_load(args), args.founder, _as_of(args.as_of))
-    _emit(args, founder_score.score(answers, evidence), founder_score.render)
+        exp, founders, notes = _load(args, args.csv)
+        evidence = independence_score.crm_evidence(exp.deals, founders, _as_of(args.as_of),
+                                                   has_source=exp.has("source"),
+                                                   source_patterns=args.founder_source or None)
+    result = independence_score.score(answers, evidence)
+    result["notes"] = notes
+    _emit(args, result, independence_score.render)
     return 0
 
 
 def cmd_crm_audit(args) -> int:
-    r = crm_audit.audit(_load(args), _as_of(args.as_of), args.founder, args.stale_days)
-    if args.json:
-        print(json.dumps(r, indent=2, default=str))
-    else:
-        print(crm_audit.render(r, args.currency, args.indian), end="")
+    exp, founders, notes = _load(args)
+    r = crm_audit.audit(exp.deals, _as_of(args.as_of), founders, args.stale_days, set(exp.columns),
+                        args.founder_source or None, notes)
+    _emit(args, r, crm_audit.render)
     return 0
 
 
 def cmd_pipeline(args) -> int:
-    r = pipeline_math.split(_load(args), args.founder, _as_of(args.as_of), args.window_days, args.target)
+    exp, founders, notes = _load(args)
+    r = pipeline_math.split(exp.deals, founders, _as_of(args.as_of), args.window_days, args.target,
+                            exp.has("source"), args.founder_source or None, notes)
     _emit(args, r, pipeline_math.render)
     return 0
 
@@ -82,13 +98,14 @@ def cmd_pipeline(args) -> int:
 def cmd_ramp(args) -> int:
     custom = [float(x) / 100 for x in args.curve.split(",")] if args.curve else None
     p = ramp.plan(args.quota, args.ramp_months, args.win_rate, args.avg_deal, args.months, args.start,
-                  custom, args.ote, args.role)
+                  custom, args.ote, args.role, args.cycle_days)
     _emit(args, p, ramp.render)
     return 0
 
 
 def cmd_weekly(args) -> int:
-    r = weekly_review.review(_load(args), _as_of(args.as_of), args.founder, args.stale_days)
+    exp, founders, notes = _load(args)
+    r = weekly_review.review(exp.deals, _as_of(args.as_of), founders, args.stale_days, set(exp.columns), notes)
     _emit(args, r, weekly_review.render)
     return 0
 
@@ -103,11 +120,13 @@ def cmd_models(args) -> int:
 
 
 def cmd_explain(args) -> int:
-    report = Path(args.report).read_text(encoding="utf-8")
+    report = router.redact(Path(args.report).read_text(encoding="utf-8"))
     if args.dry_run:
         for m, c in router.chain(args.mode, args.cap):
             print(f"{m}\t${c:.4f}")
         return 0
+    print("Sending the report to OpenRouter with email addresses removed. "
+          "Deal names, owner names and amounts are sent.", file=sys.stderr)
     out = router.complete(router.EXPLAIN_PROMPT.format(report=report), args.mode, args.cap)
     print(out["text"])
     print(f"\n(model: {out['model']}, estimated cost ${out['estimated_cost_usd']:.4f})", file=sys.stderr)
@@ -129,17 +148,15 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("founder-score", help="score how much sales depend on the founder")
+    p = sub.add_parser("independence-score", aliases=["founder-score"],
+                       help="score 0-100 how well sales run without the founder")
     p.add_argument("--answers", help="JSON file with the ten answers (0-3 or a-d)")
     p.add_argument("--interactive", action="store_true", help="answer the ten questions in the terminal")
     p.add_argument("--template", action="store_true", help="print an answers.json template")
     p.add_argument("--csv", help="optional CRM export to check the answers against")
-    p.add_argument("--founder", action="append", default=[], metavar="NAME")
-    p.add_argument("--map", action="append", default=[], metavar="FIELD=COLUMN")
-    p.add_argument("--as-of")
-    p.add_argument("--monthfirst", action="store_true")
-    p.add_argument("--json", action="store_true")
-    p.set_defaults(func=cmd_founder_score, currency="", indian=False)
+    _crm_args(p)
+    _out_args(p)
+    p.set_defaults(func=cmd_score)
 
     p = sub.add_parser("crm-audit", help="find gaps, stale deals and duplicates in a deal export")
     _csv_args(p)
@@ -158,6 +175,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--curve", help="custom ramp percentages, e.g. 20,40,70")
     p.add_argument("--win-rate", type=float, default=0.2, help="as a fraction, e.g. 0.2")
     p.add_argument("--avg-deal", type=float)
+    p.add_argument("--cycle-days", type=int, default=0, help="typical sales cycle, to show when pipeline must exist")
     p.add_argument("--months", type=int, default=12)
     p.add_argument("--start", help="first month, YYYY-MM")
     p.add_argument("--ote", type=float, help="on-target earnings, to show quota-to-OTE")
@@ -173,7 +191,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("models", help="show the model routing table")
     p.set_defaults(func=cmd_models)
 
-    p = sub.add_parser("explain", help="plain-language notes on a JSON report via OpenRouter")
+    p = sub.add_parser("explain", help="plain-language notes on a JSON report via OpenRouter (sends the report)")
     p.add_argument("report", help="JSON file written with --json")
     p.add_argument("--mode", default="balanced", choices=router.ORDER)
     p.add_argument("--cap", type=float, help="max estimated cost per run in USD")

@@ -1,9 +1,10 @@
-"""Founder dependency score: how much of sales still needs the founder.
+"""Sales independence score: how well sales run without the founder.
 
 Ten questions, each answered 0 to 3, where 0 means the founder does it and 3
-means the team does it without the founder. The total is scaled to 0-100.
-Optionally, a CRM export is used to check the answers against what the data
-shows (share of won revenue and open pipeline owned by the founder).
+means the team does it without the founder. The total is scaled to 0-100, so a
+higher score means sales depend less on the founder. Optionally, a CRM export
+is used to check the answers against what the data shows (share of won value
+and open pipeline owned by the founder, and pipeline from the founder's network).
 """
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ import json
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from .csvio import Deal, is_founder
+from .csvio import Deal, is_founder, is_founder_sourced
 
 PILLARS = {
     "playbook": "Selling written down",
@@ -126,23 +127,29 @@ def normalise_answers(answers: dict) -> dict[str, int]:
     return out
 
 
-def crm_evidence(deals: list[Deal], founders: list[str], as_of: date, days: int = 180) -> dict:
+def crm_evidence(deals: list[Deal], founders: list[str], as_of: date, days: int = 180,
+                 has_source: bool = False, source_patterns: list[str] | None = None) -> dict:
+    """Founder shares from the CRM. Shares are None when no founder is matched,
+    so a missing --founder never shows up as 0%."""
     since = as_of - timedelta(days=days)
     won = [d for d in deals if d.status == "won" and d.close_date and since <= d.close_date <= as_of]
     open_ = [d for d in deals if d.is_open]
 
-    def share(ds):
+    def share(ds, pick):
         total = sum(d.amount or 0 for d in ds)
         if not ds or total <= 0:
             return None
-        return sum(d.amount or 0 for d in ds if is_founder(d.owner, founders)) / total
+        return sum(d.amount or 0 for d in ds if pick(d)) / total
 
+    by_founder = (lambda d: is_founder(d.owner, founders)) if founders else None
     return {
         "window_days": days,
         "won_deals": len(won),
-        "founder_share_won_value": share(won),
+        "founder_share_won_value": share(won, by_founder) if by_founder else None,
         "open_deals": len(open_),
-        "founder_share_open_value": share(open_),
+        "founder_share_open_value": share(open_, by_founder) if by_founder else None,
+        "founder_sourced_share_open_value": (
+            share(open_, lambda d: is_founder_sourced(d.source, source_patterns)) if has_source else None),
     }
 
 
@@ -167,6 +174,11 @@ def score(answers: dict, evidence: dict | None = None) -> dict:
             warnings.append(
                 f"Answers say the team starts most conversations, but the founder owns {fo:.0%} "
                 "of open pipeline value.")
+        fsrc = evidence.get("founder_sourced_share_open_value")
+        if fsrc is not None and fsrc >= 0.5 and a["pipeline_source"] >= 2:
+            warnings.append(
+                f"Answers say the team starts most conversations, but {fsrc:.0%} of open pipeline value "
+                "came from the founder's network.")
     return {
         "score": total,
         "band": band(total),
@@ -184,8 +196,11 @@ def template() -> str:
 
 
 def render(result: dict, currency: str = "", indian: bool = False) -> str:
-    lines = [f"# Founder dependency score: {result['score']}/100 ({result['band']})", ""]
-    lines.append("Higher means sales depend less on the founder.")
+    lines = [f"# Sales independence score: {result['score']}/100 ({result['band']})", ""]
+    lines.append("0 means the founder does all the selling; 100 means the team sells without the founder.")
+    if result.get("notes"):
+        lines.append("")
+        lines += [f"> {n}" for n in result["notes"]]
     lines.append("")
     for p, label in PILLARS.items():
         lines.append(f"- {label}: {result['pillars'][p]}/100")
@@ -196,10 +211,13 @@ def render(result: dict, currency: str = "", indian: bool = False) -> str:
     if ev:
         lines += ["", "## What the CRM shows", ""]
         fs, fo = ev.get("founder_share_won_value"), ev.get("founder_share_open_value")
+        show = lambda x: "n/a (no founder matched)" if x is None else f"{x:.0%}"
         lines.append(f"- Won deals in the last {ev['window_days']} days: {ev['won_deals']}, "
-                     f"founder-owned share of value: {'n/a' if fs is None else f'{fs:.0%}'}")
-        lines.append(f"- Open deals: {ev['open_deals']}, founder-owned share of value: "
-                     f"{'n/a' if fo is None else f'{fo:.0%}'}")
+                     f"founder-owned share of value: {show(fs)}")
+        lines.append(f"- Open deals: {ev['open_deals']}, founder-owned share of value: {show(fo)}")
+        fsrc = ev.get("founder_sourced_share_open_value")
+        if fsrc is not None:
+            lines.append(f"- Open pipeline value from the founder's network: {fsrc:.0%}")
     if result["warnings"]:
         lines += ["", "## Check these answers", ""]
         lines += [f"- {w}" for w in result["warnings"]]
