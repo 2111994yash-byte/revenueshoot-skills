@@ -1,0 +1,60 @@
+{
+  "name": "revenueshoot-skills",
+  "skills": [
+    {
+      "name": "founder-dependency-score",
+      "title": "Founder dependency score",
+      "job": "Get deals off the founder's desk",
+      "description": "Scores from 0 to 100 how much a company's sales still depend on the founder, from ten questions and optionally a CRM export, and names the three biggest gaps. Use when a founder asks \"do sales still depend on me\", \"am I ready to hand off sales\", \"founder-led sales score\", \"how founder-dependent is our pipeline\" or wants a sales check-up before hiring a first salesperson.",
+      "command": "rs founder-score",
+      "needs_model": false,
+      "tested": true,
+      "path": "skills/founder-dependency-score",
+      "order": 1
+    },
+    {
+      "name": "crm-hygiene-audit",
+      "title": "CRM hygiene audit",
+      "job": "Get deals off the founder's desk",
+      "description": "Audits a CRM deal export (HubSpot, Zoho, Pipedrive or any CSV) for missing owner, amount, close date and next step, stale and overdue deals, duplicate companies and contacts, and the share of open pipeline the founder owns. Use when asked to \"audit my CRM\", \"clean up the pipeline\", \"why can't I trust my CRM\", \"check deal hygiene\" or \"find stale deals\" from an exported file.",
+      "command": "rs crm-audit",
+      "needs_model": false,
+      "tested": true,
+      "path": "skills/crm-hygiene-audit",
+      "order": 2
+    },
+    {
+      "name": "pipeline-math",
+      "title": "Pipeline maths, founder vs team",
+      "job": "Get deals off the founder's desk",
+      "description": "Calculates win rate, average won deal, median sales cycle, pipeline velocity and coverage against a target from a CRM deal export, split between founder-owned and team-owned deals. Use when asked \"what's our win rate\", \"can the team hit the number without me\", \"pipeline coverage\", \"sales velocity\" or \"how do my reps compare to me\" from deal data.",
+      "command": "rs pipeline",
+      "needs_model": false,
+      "tested": true,
+      "path": "skills/pipeline-math",
+      "order": 3
+    },
+    {
+      "name": "first-hire-ramp",
+      "title": "First sales hire ramp",
+      "job": "Hire and ramp",
+      "description": "Builds a month-by-month ramp plan for a new salesperson (targets, pipeline needed, deals to win) and a one-page hiring profile for the role. Use when a founder is \"hiring my first salesperson\", \"first AE\", \"first SDR\", asks \"what quota should a new rep have\", \"ramp plan\" or \"how long until a new hire pays off\".",
+      "command": "rs ramp",
+      "needs_model": false,
+      "tested": true,
+      "path": "skills/first-hire-ramp",
+      "order": 4
+    },
+    {
+      "name": "weekly-pipeline-review",
+      "title": "Weekly pipeline review",
+      "job": "Run the weekly rhythm",
+      "description": "Produces a one-page weekly pipeline review from a CRM deal export on five fixed numbers (new pipeline, won value, 90-day win rate, overdue deals, founder share of new pipeline) plus the biggest open deals that need attention. Use when asked to \"prep the weekly pipeline review\", \"sales review agenda\", \"what happened in the pipeline this week\" or to set up a weekly sales meeting run by someone other than the founder.",
+      "command": "rs weekly-review",
+      "needs_model": false,
+      "tested": true,
+      "path": "skills/weekly-pipeline-review",
+      "order": 5
+    }
+  ]
+}

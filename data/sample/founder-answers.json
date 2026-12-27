@@ -1,0 +1,12 @@
+{
+  "pipeline_source": 1,
+  "qualification": 1,
+  "discovery": 1,
+  "closing": 2,
+  "pricing": 0,
+  "playbook_doc": 1,
+  "crm": 2,
+  "weekly_review": 1,
+  "hiring_ramp": 1,
+  "forecast": 1
+}

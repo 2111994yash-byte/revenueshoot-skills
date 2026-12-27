@@ -1,0 +1,91 @@
+Record ID,Deal Name,Associated Company,Contact Email,Deal owner,Deal Stage,Amount,Create Date,Close Date,Last Activity Date,Next Step,Original Source
+D001,Iron Freight - annual plan,Iron Freight,buyer1@ironfreight.example,Aarav Mehta,Closed lost,500000,2026-05-25,2026-07-31,2026-07-31,,Founder network
+D002,North Freight - annual plan,North Freight,buyer2@northfreight.example,Aarav Mehta,Closed won,2000000,2026-02-21,2026-04-20,2026-04-20,,Founder network
+D003,Clear Textiles - annual plan,Clear Textiles,buyer3@cleartextiles.example,Neha Singh,Negotiation,500000,2026-11-02,2027-01-20,2026-11-23,Book demo with ops head,Founder network
+D004,Summit Travel - annual plan,Summit Travel,buyer4@summittravel.example,Neha Singh,Closed lost,1500000,2026-06-30,2026-09-07,2026-09-07,,Inbound
+D005,Atlas Energy - annual plan,Atlas Energy,buyer5@atlasenergy.example,Neha Singh,Closed lost,300000,2026-07-09,2026-09-24,2026-09-24,,Outbound
+D006,Iron Finance - annual plan,Iron Finance,buyer6@ironfinance.example,Aarav Mehta,Closed won,1000000,2026-05-27,2026-06-26,2026-06-26,,Founder network
+D007,Atlas Pharma - annual plan,Atlas Pharma,buyer7@atlaspharma.example,Aarav Mehta,Closed won,600000,2026-04-02,2026-05-02,2026-05-02,,Outbound
+D008,Coral Travel - annual plan,Coral Travel,buyer8@coraltravel.example,Aarav Mehta,Closed won,300000,2026-02-02,2026-04-14,2026-04-14,,Inbound
+D009,Swift Pharma - annual plan,Swift Pharma,buyer9@swiftpharma.example,Daniel Cruz,Closed lost,500000,2026-09-17,2026-11-07,2026-11-07,,Event
+D010,Maple Energy - annual plan,Maple Energy,buyer10@mapleenergy.example,Neha Singh,Negotiation,500000,2026-10-30,2027-01-05,2026-11-04,,Referral
+D011,Atlas Foods - annual plan,Atlas Foods,buyer11@atlasfoods.example,Aarav Mehta,Closed lost,1500000,2026-07-21,2026-09-12,2026-09-12,,Founder network
+D012,Harbor Builders - annual plan,Harbor Builders,buyer12@harborbuilders.example,Daniel Cruz,Closed lost,400000,2026-05-21,2026-07-13,2026-07-13,,Inbound
+D013,Lotus Builders - annual plan,Lotus Builders,buyer13@lotusbuilders.example,Aarav Mehta,Closed lost,400000,2026-04-06,2026-06-20,2026-06-20,,Founder network
+D014,Summit Builders - annual plan,Summit Builders,buyer14@summitbuilders.example,Aarav Mehta,Closed lost,2000000,2026-03-28,2026-04-17,2026-04-17,,Founder network
+D015,Urban Logistics - annual plan,Urban Logistics,buyer15@urbanlogistics.example,Aarav Mehta,Closed lost,2500000,2026-02-03,2026-02-28,2026-02-28,,Outbound
+D016,Silver Pharma - annual plan,Silver Pharma,buyer16@silverpharma.example,Neha Singh,Negotiation,800000,2026-09-05,2026-11-12,2026-09-18,,Referral
+D017,Summit Textiles - annual plan,Summit Textiles,buyer17@summittextiles.example,Neha Singh,Closed lost,600000,2026-09-26,2026-11-04,2026-11-04,,Outbound
+D018,Blue Foods - annual plan,Blue Foods,buyer18@bluefoods.example,Aarav Mehta,Discovery,400000,2026-11-24,2026-12-16,2026-12-26,Follow up on contract,Event
+D019,Cedar Logistics - annual plan,Cedar Logistics,buyer19@cedarlogistics.example,Neha Singh,Closed lost,400000,2026-09-04,2026-10-15,2026-10-15,,Founder network
+D020,Delta Learning - annual plan,Delta Learning,buyer20@deltalearning.example,Neha Singh,Closed lost,600000,2026-06-27,2026-08-13,2026-08-13,,Inbound
+D021,Orbit Logistics - annual plan,Orbit Logistics,buyer21@orbitlogistics.example,Aarav Mehta,Closed lost,2000000,2026-02-12,2026-03-10,2026-03-10,,Outbound
+D022,Green Finance - annual plan,Green Finance,buyer22@greenfinance.example,Daniel Cruz,Closed lost,300000,2026-09-10,2026-10-25,2026-10-25,,Referral
+D023,Urban Finance - annual plan,Urban Finance,buyer23@urbanfinance.example,Daniel Cruz,Closed lost,500000,2026-10-16,2026-12-02,2026-12-02,,Event
+D024,North Learning - annual plan,North Learning,buyer24@northlearning.example,Aarav Mehta,Closed lost,2500000,2026-06-14,2026-08-03,2026-08-03,,Founder network
+D025,Green Foods - annual plan,Green Foods,buyer25@greenfoods.example,Aarav Mehta,Closed lost,600000,2026-11-05,2026-12-20,2026-12-20,,Founder network
+D026,Maple Pharma - annual plan,Maple Pharma,buyer26@maplepharma.example,Daniel Cruz,Closed lost,800000,2026-10-30,2026-12-17,2026-12-17,,Outbound
+D027,Urban Textiles - annual plan,Urban Textiles,buyer27@urbantextiles.example,Neha Singh,Closed lost,300000,2026-06-15,2026-08-18,2026-08-18,,Event
+D028,Swift Motors - annual plan,Swift Motors,buyer28@swiftmotors.example,Aarav Mehta,Proposal sent,1000000,2026-05-20,2026-06-13,2026-06-07,Pilot kickoff,Founder network
+D029,Harbor Retail - annual plan,Harbor Retail,buyer29@harborretail.example,Aarav Mehta,Discovery,500000,2026-12-10,2027-01-15,2026-12-27,Pilot kickoff,Founder network
+D030,Prime Motors - annual plan,Prime Motors,buyer30@primemotors.example,Aarav Mehta,Closed lost,300000,2026-09-12,2026-10-07,,,Founder network
+D031,Prime Clinics - annual plan,Prime Clinics,buyer31@primeclinics.example,Daniel Cruz,Closed lost,2000000,2026-08-19,2026-09-23,2026-09-23,,Outbound
+D032,Harbor Freight - annual plan,Harbor Freight,buyer32@harborfreight.example,Neha Singh,Closed lost,1200000,2026-07-13,2026-08-25,2026-08-25,,Founder network
+D033,Summit Logistics - annual plan,Summit Logistics,buyer33@summitlogistics.example,Aarav Mehta,Negotiation,400000,2026-12-20,2027-01-31,2026-12-27,,Outbound
+D034,Maple Freight - annual plan,Maple Freight,buyer34@maplefreight.example,Daniel Cruz,Closed lost,1200000,2026-04-06,2026-07-01,2026-07-01,,Outbound
+D035,North Travel - annual plan,North Travel,buyer35@northtravel.example,Aarav Mehta,Closed lost,1500000,2026-09-02,2026-10-14,2026-10-14,,Founder network
+D036,Swift Finance - annual plan,Swift Finance,buyer36@swiftfinance.example,Aarav Mehta,Closed lost,400000,2026-06-22,2026-08-30,2026-08-30,,Event
+D037,Coral Freight - annual plan,Coral Freight,buyer37@coralfreight.example,Daniel Cruz,Proposal sent,500000,2026-03-05,2026-05-16,2026-03-07,Pricing call,Event
+D038,Pixel Logistics - annual plan,Pixel Logistics,buyer38@pixellogistics.example,Aarav Mehta,Closed lost,1200000,2026-05-15,2026-06-04,2026-06-04,,Outbound
+D039,Summit Finance - annual plan,Summit Finance,buyer39@summitfinance.example,Daniel Cruz,Closed won,2500000,2026-02-09,2026-04-05,2026-04-05,,Event
+D040,Urban Pharma - annual plan,Urban Pharma,buyer40@urbanpharma.example,Aarav Mehta,Closed lost,800000,2026-08-02,2026-09-26,2026-09-26,,Outbound
+D041,Atlas Systems - annual plan,Atlas Systems,buyer41@atlassystems.example,Aarav Mehta,Closed lost,300000,2026-06-08,2026-07-17,2026-07-17,,Referral
+D042,Orbit Textiles - annual plan,Orbit Textiles,buyer42@orbittextiles.example,Aarav Mehta,Demo done,1500000,2026-12-16,2027-02-24,2026-12-27,Pilot kickoff,Outbound
+D043,Swift Clinics - annual plan,Swift Clinics,buyer43@swiftclinics.example,Aarav Mehta,Discovery,1500000,2026-01-17,2026-03-17,2026-02-15,Follow up on contract,Founder network
+D044,Blue Energy - annual plan,Blue Energy,buyer44@blueenergy.example,Neha Singh,Negotiation,500000,2026-02-28,2026-05-25,2026-03-03,Send proposal,Event
+D045,Atlas Labs - annual plan,Atlas Labs,buyer45@atlaslabs.example,Daniel Cruz,Negotiation,2000000,2026-08-19,2026-10-21,2026-09-16,Book demo with ops head,Referral
+D046,Clear Retail - annual plan,Clear Retail,buyer46@clearretail.example,Aarav Mehta,Closed won,800000,2026-08-18,2026-09-22,2026-09-22,,Founder network
+D047,Clear Finance - annual plan,Clear Finance,buyer47@clearfinance.example,Neha Singh,Closed lost,1200000,2026-03-24,2026-05-24,2026-05-24,,Referral
+D048,Delta Energy - annual plan,Delta Energy,buyer48@deltaenergy.example,Neha Singh,Negotiation,2500000,2026-10-31,2026-12-29,2026-10-31,,Referral
+D049,Harbor Learning - annual plan,Harbor Learning,buyer49@harborlearning.example,Neha Singh,Closed lost,1500000,2026-10-11,2026-11-29,2026-11-29,,Referral
+D050,Green Travel - annual plan,Green Travel,buyer50@greentravel.example,Neha Singh,Closed won,1200000,2026-09-01,2026-11-12,2026-11-12,,Outbound
+D051,Orbit Clinics - annual plan,Orbit Clinics,buyer51@orbitclinics.example,Aarav Mehta,Closed won,1000000,2026-01-30,2026-03-04,2026-03-04,,Founder network
+D052,Maple Retail - annual plan,Maple Retail,buyer52@mapleretail.example,Aarav Mehta,Proposal sent,,2026-02-15,,2026-03-01,Follow up on contract,Event
+D053,Silver Logistics - annual plan,Silver Logistics,buyer53@silverlogistics.example,Aarav Mehta,Negotiation,400000,2026-03-10,2026-05-05,2026-04-23,Security review call,Founder network
+D054,Green Retail - annual plan,Green Retail,buyer54@greenretail.example,Aarav Mehta,Closed lost,800000,2026-03-01,2026-04-26,2026-04-26,,Founder network
+D055,Pixel Learning - annual plan,Pixel Learning,buyer55@pixellearning.example,Aarav Mehta,Discovery,800000,2026-11-22,2027-02-04,2026-12-27,,Founder network
+D056,Lotus Pharma - annual plan,Lotus Pharma,buyer56@lotuspharma.example,Aarav Mehta,Closed lost,1200000,2026-06-28,2026-09-08,2026-09-08,,Referral
+D057,Silver Finance - annual plan,Silver Finance,buyer57@silverfinance.example,Daniel Cruz,Negotiation,2500000,2026-04-05,2026-06-30,2026-05-04,Follow up on contract,Founder network
+D058,Prime Energy - annual plan,Prime Energy,buyer58@primeenergy.example,Aarav Mehta,Closed won,1500000,2026-08-23,2026-10-18,,,Outbound
+D059,Prime Labs - annual plan,Prime Labs,buyer59@primelabs.example,Daniel Cruz,Closed won,2000000,2026-05-28,2026-07-02,2026-07-02,,Referral
+D060,Cedar Motors - annual plan,Cedar Motors,buyer60@cedarmotors.example,Daniel Cruz,Closed lost,1500000,2026-05-08,2026-08-01,2026-08-01,,Outbound
+D061,Pixel Labs - annual plan,Pixel Labs,buyer61@pixellabs.example,Daniel Cruz,Closed lost,1200000,2026-09-04,2026-11-25,2026-11-25,,Inbound
+D062,Prime Logistics - annual plan,Prime Logistics,buyer62@primelogistics.example,Daniel Cruz,Closed lost,400000,2026-03-07,2026-05-28,2026-05-28,,Outbound
+D063,Cedar Retail - annual plan,Cedar Retail,buyer63@cedarretail.example,Daniel Cruz,Demo done,400000,2026-11-02,2027-01-29,2026-11-20,Book demo with ops head,Founder network
+D064,North Motors - annual plan,North Motors,buyer64@northmotors.example,Neha Singh,Proposal sent,1500000,2026-06-03,,2026-07-03,Security review call,Referral
+D065,Iron Travel - annual plan,Iron Travel,buyer65@irontravel.example,Aarav Mehta,Closed won,400000,2026-02-07,2026-04-04,2026-04-04,,Founder network
+D066,Urban Foods - annual plan,Urban Foods,buyer66@urbanfoods.example,Aarav Mehta,Closed lost,1200000,2026-05-12,2026-07-09,2026-07-09,,Founder network
+D067,Orbit Retail - annual plan,Orbit Retail,buyer67@orbitretail.example,Daniel Cruz,Discovery,,2026-11-02,2027-01-15,2026-12-11,,Inbound
+D068,Bright Clinics - annual plan,Bright Clinics,buyer68@brightclinics.example,Aarav Mehta,Closed lost,400000,2026-05-07,2026-06-06,2026-06-06,,Founder network
+D069,Urban Learning - annual plan,Urban Learning,buyer69@urbanlearning.example,Aarav Mehta,Closed lost,600000,2026-08-25,2026-09-30,2026-09-30,,Referral
+D070,Iron Motors - annual plan,Iron Motors,buyer70@ironmotors.example,Daniel Cruz,Closed lost,500000,2026-04-30,2026-06-08,2026-06-08,,Event
+D071,Iron Textiles - annual plan,Iron Textiles,buyer71@irontextiles.example,Neha Singh,Closed won,2000000,2026-11-05,2026-12-25,2026-12-25,,Referral
+D072,Coral Systems - annual plan,Coral Systems,buyer72@coralsystems.example,Aarav Mehta,Closed won,600000,2026-11-03,2026-12-23,2026-12-23,,Founder network
+D073,Orbit Energy - annual plan,Orbit Energy,buyer73@orbitenergy.example,Aarav Mehta,Closed lost,2500000,2026-05-27,2026-07-13,2026-07-13,,Founder network
+D074,Coral Labs - annual plan,Coral Labs,buyer74@corallabs.example,Aarav Mehta,Negotiation,500000,2026-12-14,2027-01-24,2026-12-27,Follow up on contract,Founder network
+D075,Coral Retail - annual plan,Coral Retail,buyer75@coralretail.example,Aarav Mehta,Closed lost,1200000,2026-06-19,2026-09-02,2026-09-02,,Founder network
+D076,Summit Systems - annual plan,Summit Systems,buyer76@summitsystems.example,Neha Singh,Closed lost,600000,2026-09-17,2026-11-08,2026-11-08,,Referral
+D077,Atlas Builders - annual plan,Atlas Builders,buyer77@atlasbuilders.example,Daniel Cruz,Closed won,2000000,2026-05-07,2026-06-11,2026-06-11,,Founder network
+D078,Orbit Foods - annual plan,Orbit Foods,buyer78@orbitfoods.example,Daniel Cruz,Proposal sent,800000,2026-12-02,2027-02-07,2026-12-27,,Referral
+D079,Swift Energy - annual plan,Swift Energy,buyer79@swiftenergy.example,Aarav Mehta,Discovery,400000,2026-12-26,2027-02-24,2026-12-26,Book demo with ops head,Inbound
+D080,Pixel Systems - annual plan,Pixel Systems,buyer80@pixelsystems.example,Neha Singh,Discovery,1500000,2026-12-25,2027-02-23,2026-12-25,Book demo with ops head,Outbound
+D081,Pixel Finance - annual plan,Pixel Finance,buyer81@pixelfinance.example,Aarav Mehta,Discovery,300000,2026-12-24,2027-02-22,2026-12-24,Book demo with ops head,Referral
+D082,Silver Textiles - annual plan,Silver Textiles,buyer82@silvertextiles.example,Daniel Cruz,Discovery,,2026-12-23,2027-02-21,2026-12-23,Book demo with ops head,Founder network
+D083,Cedar Builders - annual plan,Cedar Builders,buyer83@cedarbuilders.example,Aarav Mehta,Discovery,1200000,2026-12-22,2027-02-20,2026-12-22,Book demo with ops head,Founder network
+D084,Coral Pharma - annual plan,Coral Pharma,buyer84@coralpharma.example,Neha Singh,Discovery,2500000,2026-12-21,2027-02-19,2026-12-21,Book demo with ops head,Outbound
+D085,Bright Finance - annual plan,Bright Finance,buyer85@brightfinance.example,Neha Singh,Closed lost,1500000,2026-02-24,2026-04-10,,,Founder network
+D086,Urban Labs - annual plan,Urban Labs,buyer86@urbanlabs.example,Aarav Mehta,Closed lost,600000,2026-07-15,2026-09-06,2026-09-06,,Founder network
+D087,Atlas Travel - annual plan,Atlas Travel,buyer87@atlastravel.example,Neha Singh,Closed lost,1500000,2026-07-19,2026-09-29,2026-09-29,,Inbound
+D088,Blue Energy - annual plan,Blue Energy,buyer88@blueenergy.example,Neha Singh,Proposal sent,400000,2026-08-31,2026-11-02,2026-10-10,,Referral
+D089,Cedar Foods - annual plan,Cedar Foods,buyer89@cedarfoods.example,Aarav Mehta,Closed lost,1000000,2026-05-06,2026-07-01,,,Referral
+D090,Prime Freight - annual plan,Prime Freight,buyer89@cedarfoods.example,Neha Singh,Negotiation,2500000,2026-10-21,2027-01-11,2026-12-13,,Inbound

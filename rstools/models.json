@@ -1,0 +1,34 @@
+{
+  "snapshot_date": "2026-12-27",
+  "source": "OpenRouter models API; rankings from Artificial Analysis Intelligence Index and OpenRouter usage, read 2026-12-27",
+  "assumed_tokens": {"input": 12000, "output": 3000},
+  "default_cap_usd": 0.25,
+  "modes": {
+    "best": {
+      "model": "anthropic/claude-opus-5.6",
+      "why": "Highest Artificial Analysis Intelligence Index score (65) on 2026-12-27",
+      "price_per_m": {"input": 4.0, "output": 20.0}
+    },
+    "balanced": {
+      "model": "anthropic/claude-sonnet-5.6",
+      "why": "Half the price of best, strong at plain business writing",
+      "price_per_m": {"input": 2.0, "output": 10.0}
+    },
+    "cheap": {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "why": "Most used model on OpenRouter that week; top-3 open weights on Artificial Analysis (40)",
+      "price_per_m": {"input": 0.02, "output": 0.1}
+    },
+    "free": {
+      "model": "z-ai/glm-5.3:free",
+      "why": "No cost; rate limited",
+      "price_per_m": {"input": 0.0, "output": 0.0}
+    }
+  },
+  "fallback_free": ["nvidia/nemotron-3.5-super-vl:free", "openrouter/free"],
+  "alternates": {
+    "best": ["anthropic/claude-fable-5.2", "openai/gpt-6.3-astra"],
+    "balanced": ["moonshotai/kimi-k3.1-pro", "google/gemini-helium"],
+    "cheap": ["anthropic/claude-haiku-5.5", "openai/gpt-6-luna"]
+  }
+}
