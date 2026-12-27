@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Skills and offline tools for B2B founders handing sales to a team"
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{name = "RevenueShoot"}]
 keywords = ["sales", "revops", "crm", "agent-skills", "claude-code", "founder-led-sales"]
 classifiers = [

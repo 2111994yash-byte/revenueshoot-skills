@@ -6,7 +6,7 @@ Most sales skill packs help an agent write copy. This one measures how much of y
 
 [![tests](https://github.com/2111994yash-byte/revenueshoot-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/2111994yash-byte/revenueshoot-skills/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![python](https://img.shields.io/badge/python-3.9%2B-blue)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
 
 ## Try it in 60 seconds
 
@@ -92,7 +92,7 @@ python -m pytest
 rs catalog --check   # catalog.json and this README match the skills
 ```
 
-CI runs both on Python 3.9, 3.11 and 3.13.
+CI runs both on Python 3.10, 3.12 and 3.13.
 
 ## For websites
 
