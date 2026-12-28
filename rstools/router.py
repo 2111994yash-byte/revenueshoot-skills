@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.request
 from importlib import resources
 
@@ -85,6 +86,14 @@ def complete(prompt: str, mode: str = "balanced", cap: float | None = None, api_
         except Exception as exc:  # try the next model in the chain
             errors.append(f"{model}: {exc}")
     raise RuntimeError("all models failed: " + "; ".join(errors))
+
+
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+def redact(text: str) -> str:
+    """Remove email addresses before a report leaves the machine."""
+    return EMAIL.sub("[email]", text)
 
 
 EXPLAIN_PROMPT = """You are helping a B2B founder read a sales report.

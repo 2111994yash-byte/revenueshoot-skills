@@ -2,14 +2,14 @@
   "name": "revenueshoot-skills",
   "skills": [
     {
-      "name": "founder-dependency-score",
-      "title": "Founder dependency score",
+      "name": "sales-independence-score",
+      "title": "Sales independence score",
       "job": "Get deals off the founder's desk",
-      "description": "Scores from 0 to 100 how much a company's sales still depend on the founder, from ten questions and optionally a CRM export, and names the three biggest gaps. Use when a founder asks \"do sales still depend on me\", \"am I ready to hand off sales\", \"founder-led sales score\", \"how founder-dependent is our pipeline\" or wants a sales check-up before hiring a first salesperson.",
-      "command": "rs founder-score",
+      "description": "Scores from 0 to 100 how well a company's sales run without the founder (0 means the founder does all the selling, 100 means the team sells without them), from ten questions and optionally a CRM export, and names the three biggest gaps. Use when a founder asks \"do sales still depend on me\", \"am I ready to hand off sales\", \"founder-led sales score\", \"how independent is our sales team\" or wants a sales check-up before hiring a first salesperson.",
+      "command": "rs independence-score",
       "needs_model": false,
       "tested": true,
-      "path": "skills/founder-dependency-score",
+      "path": "skills/sales-independence-score",
       "order": 1
     },
     {
